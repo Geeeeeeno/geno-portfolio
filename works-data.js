@@ -11,8 +11,5 @@ window.GENO_WORKS = {
     "orica-real9": { title: "本物カードで9枚",          cat: "遊戯王",     url: "https://orica-real9.pages.dev/",         updated: "2026-10-22" }, // Vercel本番 2026-10-22 14:31
     "orica-maker": { title: "オリカメーカー",           cat: "オリカ",     url: "https://orica-maker.pages.dev/",         updated: "2026-10-22" }, // Vercel本番 2026-10-22 09:48
     "orica-9":     { title: "私を構成する9枚（オリカ）", cat: "オリカ",     url: "https://orica-9.pages.dev/",             updated: "2026-10-22" }, // Vercel本番 2026-10-22 09:48
-    "hoshiame":    { title: "ほしあめ夜市",             cat: "ゲーム",     url: "https://hoshiame-yoichi.pages.dev/",     updated: "2026-10-21" }, // GitHub main / Vercel本番 2026-10-21 20:11
-    "maze":        { title: "ねこねこネオン迷路",       cat: "ゲーム",     url: "https://maze-time-attack.pages.dev/",    updated: "2026-10-21" }, // GitHub main / Vercel本番 2026-10-21 20:14
-    "ai-gallery":  { title: "AIイラスト ギャラリー",    cat: "AIイラスト", url: "index.html#gallery",                      updated: "2026-10-19" }  // このリポジトリに画像を追加 2026-10-19
   }
 };
