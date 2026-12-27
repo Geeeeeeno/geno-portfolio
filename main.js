@@ -564,3 +564,25 @@
     });
   }
 })();
+
+/* B案: カードをポインタに合わせて傾ける */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function tilt(el, max) {
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--ry", (x - 0.5) * max + "deg");
+      el.style.setProperty("--rx", (0.5 - y) * max + "deg");
+      el.style.setProperty("--mx", x * 100 + "%");
+      el.style.setProperty("--my", y * 100 + "%");
+    });
+    el.addEventListener("pointerleave", function () {
+      el.style.setProperty("--rx", "0deg");
+      el.style.setProperty("--ry", "0deg");
+    });
+  }
+  var hero = document.querySelector(".b-card");
+  if (hero) tilt(hero, 28);
+  document.querySelectorAll("#works .featured-card, #works .archive-card").forEach(function (c) { tilt(c, 8); });
+})();

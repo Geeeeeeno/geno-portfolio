@@ -2189,3 +2189,33 @@ body::before{content:""!important;display:block!important;position:fixed;inset:0
 .hero-content{margin-inline:auto;max-width:720px}
 .hero-cta{justify-content:center}
 .hero-body{margin-inline:auto}
+
+/* ===== B案: 動きのある版 ===== */
+.hero-content{position:relative;z-index:1}
+@media (min-width:900px){
+  #hero.hero{display:grid;grid-template-columns:1.1fr .9fr!important;align-items:center;gap:48px;max-width:1120px;margin-inline:auto}
+  #hero .hero-content{text-align:left!important;margin:0}
+  #hero .hero-cta{justify-content:flex-start}
+  #hero .hero-body{margin-inline:0}
+}
+.hero .hero-brand{font-size:clamp(72px,13vw,168px);letter-spacing:-.04em;line-height:.95;
+  background:linear-gradient(100deg,#1d1d1f 35%,#0066cc 50%,#1d1d1f 65%) 100% 0/300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:b-sweep 2.4s .4s ease forwards}
+@keyframes b-sweep{to{background-position:0 0}}
+.b-stage{perspective:1000px;display:grid;place-items:center;padding:24px}
+.b-card{--rx:0deg;--ry:0deg;--mx:50%;--my:40%;width:min(300px,72vw);aspect-ratio:5/7;border-radius:24px;position:relative;
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out;
+  background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.35));border:1px solid #fff;
+  box-shadow:0 40px 80px -32px rgba(0,60,140,.35);backdrop-filter:blur(20px);touch-action:pan-y}
+.b-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+  background:radial-gradient(circle at var(--mx) var(--my),#fff 0 8%,transparent 45%),
+  conic-gradient(from 200deg at var(--mx) var(--my),#bfe3ff,#e4d4ff,#ffd9ec,#fff1c2,#c9f5e4,#bfe3ff)}
+.b-card span{position:absolute;z-index:1;left:24px;font-weight:800;color:#1d1d1f;transform:translateZ(40px)}
+.b-card .b-name{bottom:48px;font-size:40px;letter-spacing:-.02em}
+.b-card .b-role{bottom:24px;font-size:13px;font-weight:500}
+.b-card svg{position:absolute;top:18%;left:50%;width:58%;translate:-50% 0;color:#0066cc;transform:translateZ(60px)}
+.b-card svg g{transform-origin:50% 50%;animation:b-spin 24s linear infinite}
+@keyframes b-spin{to{transform:rotate(360deg)}}
+#works :is(.featured-card,.archive-card){transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out,box-shadow .2s}
+#works :is(.featured-card,.archive-card):hover{box-shadow:0 32px 64px -28px rgba(0,60,140,.35)}
+@media (prefers-reduced-motion:reduce){.hero .hero-brand,.b-card svg g{animation:none;background-position:0 0}.b-card,#works :is(.featured-card,.archive-card){transition:none}}
