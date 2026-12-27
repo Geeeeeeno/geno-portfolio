@@ -2219,3 +2219,11 @@ body::before{content:""!important;display:block!important;position:fixed;inset:0
 #works :is(.featured-card,.archive-card){transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out,box-shadow .2s}
 #works :is(.featured-card,.archive-card):hover{box-shadow:0 32px 64px -28px rgba(0,60,140,.35)}
 @media (prefers-reduced-motion:reduce){.hero .hero-brand,.b-card svg g{animation:none;background-position:0 0}.b-card,#works :is(.featured-card,.archive-card){transition:none}}
+
+/* パネル全体をリンクにする */
+.featured-card{position:relative;cursor:pointer}
+.featured-card .featured-body{position:static}
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;z-index:5;border-radius:inherit}
+.card-link:focus-visible{outline:none}
+.card-link:focus-visible::after{outline:3px solid #0066cc;outline-offset:2px}
