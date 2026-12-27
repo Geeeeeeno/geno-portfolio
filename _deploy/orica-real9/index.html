@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120f1d">
+  <meta name="description" content="遊戯王カードから自分好みの9枚を選んで、「〇〇を構成する9枚」としてひとつの画像にまとめる非公式ファンメイドツール。">
+  <title>私を構成する9枚（本物カード版）</title>
+  <link rel="canonical" href="https://orica-real9.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="私を構成する9枚（本物カード版）">
+  <meta property="og:title" content="私を構成する9枚（本物カード版）">
+  <meta property="og:description" content="遊戯王カードから自分好みの9枚を選んで、「〇〇を構成する9枚」としてひとつの画像にまとめる非公式ファンメイドツール。">
+  <meta property="og:url" content="https://orica-real9.pages.dev/">
+  <meta property="og:image" content="https://orica-real9.pages.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="私を構成する9枚（本物カード版）">
+  <meta name="twitter:description" content="遊戯王カードから自分好みの9枚を選んで、「〇〇を構成する9枚」としてひとつの画像にまとめる非公式ファンメイドツール。">
+  <meta name="twitter:image" content="https://orica-real9.pages.dev/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 59 86'%3E%3Crect width='59' height='86' rx='4' fill='%232a1060'/%3E%3Crect x='5' y='5' width='49' height='76' rx='2' fill='none' stroke='%23ffcc4d' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="a/app.e7c8c50b25.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9800194060735513" crossorigin="anonymous"></script>
+  <style>
+footer .legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 8px 0 4px; font-size: 12px; line-height: 1.8; }
+footer .legal-links a { color: var(--muted, #a9a1c2); text-decoration: underline; text-underline-offset: 2px; }
+footer .legal-links a:hover { color: var(--ink, #f3eefc); }
+.legal { max-width: 760px; margin: 0 auto; padding: 8px 16px 32px; font-size: 15px; line-height: 1.8; }
+.legal h2 { font-size: 18px; margin: 26px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #ffffff1f; }
+.legal p, .legal li { color: #ddd6f0; }
+.legal a { color: var(--accent, #ffcc4d); word-break: break-all; }
+.legal ul { padding-left: 1.3em; }
+.legal dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.legal dt { color: var(--muted, #a9a1c2); }
+.legal dd { margin: 0; }
+.legal .date { color: var(--muted, #a9a1c2); font-size: 13px; }
+.legal .back { margin-top: 28px; text-align: center; }
+@media (max-width: 480px) { .legal dl { grid-template-columns: 1fr; gap: 0 0; } .legal dd { margin-bottom: 8px; } }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="board-title">私を構成する9枚</h1>
+    <p class="tagline">遊戯王カードから、自分好みの9枚をひとつにまとめよう。</p>
+  </header>
+
+  <main class="r9">
+    <div class="left">
+      <section class="panel board-panel" id="board-panel" aria-label="9マス">
+        <div class="board" id="board" aria-label="3×3のマス"></div>
+        <div class="hand" id="hand">
+          <p id="hand-text" aria-live="polite"></p>
+          <button type="button" id="hand-info" class="btn ghost sm" hidden>くわしく</button>
+          <button type="button" id="hand-cancel" class="btn ghost sm" hidden>やめる</button>
+        </div>
+      </section>
+      <section class="panel finish-panel" aria-label="仕上げ">
+        <label for="in-name">あなたの名前（タイトルに入ります）</label>
+        <input id="in-name" type="text" maxlength="30" placeholder="例：ジーノ" enterkeyhint="done">
+        <div class="row center actions">
+          <button id="btn-save" class="btn gold" type="button">画像を保存</button>
+          <button id="btn-share" class="btn x" type="button">Xでシェア</button>
+          <button id="btn-sheet" class="btn share-sheet" type="button" hidden>画像つきで共有</button>
+          <button id="btn-clear" class="btn ghost" type="button">ぜんぶ外す</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel search-panel" id="search-panel" aria-label="カードを選ぶ">
+      <form id="search" autocomplete="off" onsubmit="return false">
+        <div class="q-row">
+          <input id="q" type="search" placeholder="好きなカードの名前" aria-label="カードの名前" enterkeyhint="search">
+          <button type="button" id="btn-filter" class="btn ghost" aria-expanded="false" aria-controls="more">しぼりこみ</button>
+        </div>
+        <div class="more" id="more" hidden>
+          <div class="f-row"><div class="seg" role="radiogroup" aria-label="キーワードの範囲">
+            <label><input type="radio" name="scope" value="name" checked>カード名だけ</label>
+            <label><input type="radio" name="scope" value="text">効果テキストも含める</label>
+          </div></div>
+          <fieldset class="f-row"><legend>カードの種類</legend><div class="chips" data-key="cat"></div></fieldset>
+          <fieldset class="f-row m-only"><legend>属性</legend><div class="chips" data-key="attr"></div></fieldset>
+          <fieldset class="f-row m-only"><legend>種族</legend><div class="chips small" data-key="race"></div></fieldset>
+          <fieldset class="f-row m-only"><legend>モンスターのタイプ <span class="seg mini"><label><input type="radio" name="mtmode" value="and" checked>すべて含む</label><label><input type="radio" name="mtmode" value="or">どれか</label></span></legend><div class="chips small" data-key="mt"></div></fieldset>
+          <fieldset class="f-row st-only"><legend>魔法・罠の効果の種類</legend><div class="chips" data-key="st"></div></fieldset>
+          <fieldset class="f-row m-only"><legend>レベル・ランク</legend><div class="range"><select id="lv-min"></select><span>〜</span><select id="lv-max"></select></div></fieldset>
+          <fieldset class="f-row m-only"><legend>リンク数とリンクマーカー</legend>
+            <div class="link-row"><div class="range"><select id="lk-min"></select><span>〜</span><select id="lk-max"></select></div>
+              <div class="arrows" id="arrows" role="group" aria-label="リンクマーカーの向き（選んだ向きをすべて持つカード）"></div></div></fieldset>
+          <fieldset class="f-row m-only"><legend>ペンデュラムスケール</legend><div class="range"><select id="sc-min"></select><span>〜</span><select id="sc-max"></select></div></fieldset>
+          <fieldset class="f-row m-only"><legend>ATK・DEF</legend>
+            <div class="range"><span class="lbl">ATK</span><input id="atk-min" type="number" inputmode="numeric" min="0" max="10000" step="100" placeholder="下限"><span>〜</span><input id="atk-max" type="number" inputmode="numeric" min="0" max="10000" step="100" placeholder="上限"></div>
+            <div class="range"><span class="lbl">DEF</span><input id="def-min" type="number" inputmode="numeric" min="0" max="10000" step="100" placeholder="下限"><span>〜</span><input id="def-max" type="number" inputmode="numeric" min="0" max="10000" step="100" placeholder="上限"></div>
+          </fieldset>
+          <div class="f-row sort-row">
+          <label for="sort">並び順</label>
+          <select id="sort">
+            <option value="pick">おすすめ</option>
+            <option value="kana">名前（50音順）</option>
+            <option value="kana-d">名前（50音の逆順）</option>
+            <option value="lv-d">レベル・ランク（高い順）</option>
+            <option value="lv">レベル・ランク（低い順）</option>
+            <option value="atk-d">ATK（高い順）</option>
+            <option value="atk">ATK（低い順）</option>
+            <option value="def-d">DEF（高い順）</option>
+            <option value="def">DEF（低い順）</option>
+            <option value="id">パスワード順</option>
+          </select>
+          <button type="button" id="btn-reset" class="btn ghost sm">条件をリセット</button>
+          </div>
+        </div>
+      </form>
+      <p class="count" id="count" aria-live="polite">カードを準備しています…</p>
+      <div class="results" id="results"></div>
+      <div class="pager"><button type="button" id="btn-more" class="btn" hidden>もっと見る</button></div>
+      <div id="sentinel"></div>
+    </section>
+  </main>
+
+  <dialog id="detail" class="detail">
+    <form method="dialog" class="detail-close"><button class="btn ghost sm" aria-label="閉じる">✕</button></form>
+    <div class="detail-body" id="detail-body"></div>
+    <div class="row center"><button type="button" id="btn-put" class="btn primary inline">9マスに入れる</button></div>
+  </dialog>
+
+  <footer>
+    <p>©高橋和希 スタジオ・ダイス/集英社・テレビ東京・KONAMI</p>
+      <nav class="legal-links" aria-label="サイト情報"><a href="privacy.html">プライバシーポリシー</a><a href="about.html">運営者情報</a><a href="contact.html">お問い合わせ</a></nav>
+  </footer>
+
+  <script src="a/app.f7a55c2cb9.js"></script>
+</body>
+</html>
