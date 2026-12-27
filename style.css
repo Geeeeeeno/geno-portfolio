@@ -2184,3 +2184,8 @@ body::before{content:""!important;display:block!important;position:fixed;inset:0
 .site-header{background:rgba(255,255,255,.6)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .work-media,.featured-media,.work-preview{background:rgba(230,240,252,.6)!important}
 .skill-chip,.skill-tags li,.about-skills li,.about-tags li,.skills li,.chip{background:rgba(255,255,255,.7)!important;color:var(--text)!important;border:1px solid #fff!important}
+
+.hero{grid-template-columns:1fr!important;text-align:center}
+.hero-content{margin-inline:auto;max-width:720px}
+.hero-cta{justify-content:center}
+.hero-body{margin-inline:auto}
