@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>自己紹介 — GENO / ジーノ</title>
   <meta name="description" content="ジーノ（GENO）の自己紹介。遊戯王カードやオリカのWebアプリを作っています。作品の一覧と更新日、使っている道具と技術をまとめました。">
-  <meta name="theme-color" content="#060814">
+  <meta name="theme-color" content="#f3f7ff">
   <link rel="canonical" href="https://geno-portfolio.pages.dev/about.html">
   <meta property="og:site_name" content="GENO / ジーノ">
   <meta property="og:title" content="自己紹介 — GENO / ジーノ">
@@ -30,6 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300..900&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="design.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,13 +54,11 @@
 <body class="page-about">
   <a class="skip-link" href="#main">メインコンテンツへ</a>
 
-  <canvas id="sky-canvas" aria-hidden="true"></canvas>
   <div class="aurora" aria-hidden="true">
     <div class="aurora-blob aurora-blob--1"></div>
     <div class="aurora-blob aurora-blob--2"></div>
     <div class="aurora-blob aurora-blob--3"></div>
   </div>
-  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
     <a href="./" class="logo" aria-label="GENO トップへ">
@@ -75,9 +74,9 @@
 
     <nav class="nav-desktop" aria-label="メインナビゲーション">
       <ul>
-        <li><a href="./#about">About</a></li>
-        <li><a href="./#works">Works</a></li>
-        <li><a href="about.html" class="is-active" aria-current="page">Profile</a></li>
+        <li><a href="./#works">制作物</a></li>
+        <li><a href="./#about">自己紹介</a></li>
+        <li><a href="about.html" class="is-active" aria-current="page">プロフィール</a></li>
       </ul>
     </nav>
 
@@ -93,9 +92,9 @@
 
   <nav class="nav-mobile" id="nav-mobile" aria-label="モバイルナビゲーション" hidden>
     <ul>
-      <li><a href="./#about">About</a></li>
-      <li><a href="./#works">Works</a></li>
-      <li><a href="about.html" class="is-active" aria-current="page">Profile</a></li>
+      <li><a href="./#works">制作物</a></li>
+        <li><a href="./#about">自己紹介</a></li>
+      <li><a href="about.html" class="is-active" aria-current="page">プロフィール</a></li>
     </ul>
   </nav>
 
@@ -109,14 +108,14 @@
       <div class="orbit reveal-hero" aria-hidden="true">
         <svg viewBox="0 0 240 240" class="orbit-svg">
           <defs>
-            <linearGradient id="orbit-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2d95"/></linearGradient>
+            <linearGradient id="orbit-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0066cc"/><stop offset="1" stop-color="#7aa7e0"/></linearGradient>
           </defs>
-          <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(0,229,255,0.18)" stroke-width="1"/>
-          <g class="orbit-ring orbit-ring--a"><circle cx="120" cy="120" r="86" fill="none" stroke="url(#orbit-g)" stroke-width="1.6" stroke-dasharray="6 10"/><circle cx="206" cy="120" r="5" fill="#00e5ff"/></g>
-          <g class="orbit-ring orbit-ring--b"><circle cx="120" cy="120" r="60" fill="none" stroke="#ff2d95" stroke-width="1.4" stroke-dasharray="2 8"/><circle cx="120" cy="60" r="4" fill="#ff2d95"/></g>
-          <g class="orbit-ring orbit-ring--c"><circle cx="120" cy="120" r="34" fill="none" stroke="#f0c14b" stroke-width="1.4"/><circle cx="86" cy="120" r="3" fill="#f0c14b"/></g>
-          <path d="M120 72v14M120 154v14M72 120h14M154 120h14" stroke="#f0c14b" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="120" cy="120" r="7" fill="#f0c14b"/>
+          <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(0,102,204,0.18)" stroke-width="1"/>
+          <g class="orbit-ring orbit-ring--a"><circle cx="120" cy="120" r="86" fill="none" stroke="url(#orbit-g)" stroke-width="1.6" stroke-dasharray="6 10"/><circle cx="206" cy="120" r="5" fill="#0066cc"/></g>
+          <g class="orbit-ring orbit-ring--b"><circle cx="120" cy="120" r="60" fill="none" stroke="#7aa7e0" stroke-width="1.4" stroke-dasharray="2 8"/><circle cx="120" cy="60" r="4" fill="#7aa7e0"/></g>
+          <g class="orbit-ring orbit-ring--c"><circle cx="120" cy="120" r="34" fill="none" stroke="#0066cc" stroke-width="1.4"/><circle cx="86" cy="120" r="3" fill="#0066cc"/></g>
+          <path d="M120 72v14M120 154v14M72 120h14M154 120h14" stroke="#0066cc" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="120" cy="120" r="7" fill="#0066cc"/>
         </svg>
       </div>
     </section>
@@ -268,7 +267,7 @@
         </div>
         <div class="profile-cta reveal">
           <a href="./#works" class="btn btn-primary">
-            Works を見る
+            制作物を見る
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           
@@ -280,7 +279,7 @@
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="フッター">
       <a href="./">トップ</a>
-      <a href="./#works">Works</a>
+      <a href="./#works">制作物</a>
       <a href="about.html" aria-current="page">自己紹介</a>
     </nav>
     <p>© 2026 GENO / ジーノ</p>
