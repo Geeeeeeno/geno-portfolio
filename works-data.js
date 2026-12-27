@@ -8,7 +8,7 @@ window.GENO_WORKS = {
   newDays: 10,
   works: {
     "orica-pack":  { title: "パック開封",               cat: "遊戯王",     url: "https://card-pack-dpk.pages.dev/",          updated: "2026-10-31" }, // Cloudflare Pages 本番 2026-10-31（第1期〜第13期）
-    "orica-real9": { title: "本物カードで9枚",          cat: "遊戯王",     url: "https://card-real9.pages.dev/",         updated: "2026-10-22" }, // Vercel本番 2026-10-22 14:31
+    "orica-real9": { title: "本物カードで9枚",          cat: "遊戯王",     url: "https://card-real9.pages.dev/",         updated: "2026-12-28" }, // Cloudflare Pages 本番 2026-12-28（9マスの操作を作り直し）
     "orica-maker": { title: "オリカメーカー",           cat: "オリカ",     url: "https://orica-maker.pages.dev/",         updated: "2026-10-22" }, // Vercel本番 2026-10-22 09:48
     "orica-9":     { title: "私を構成する9枚（オリカ）", cat: "オリカ",     url: "https://orica-9.pages.dev/",             updated: "2026-10-22" }, // Vercel本番 2026-10-22 09:48
   }
