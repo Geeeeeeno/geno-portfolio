@@ -2230,4 +2230,4 @@ body::before{content:""!important;display:block!important;position:fixed;inset:0
 .sns{display:flex;justify-content:center;gap:16px;margin-top:24px}
 .sns a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#1d1d1f;background:rgba(255,255,255,.7);border:1px solid #fff;box-shadow:0 8px 24px rgba(40,80,140,.14);transition:transform .2s}
 .sns a:hover{transform:translateY(-4px)}
-@media (min-width:900px){#hero .sns{justify-content:flex-start}}
+
