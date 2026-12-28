@@ -111,6 +111,14 @@
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   }
 
+  /* ---------- アイコンのリンク (data: links-data.js) ---------- */
+  const links = (window.GENO_LINKS || []).filter((l) => /^https:\/\//.test(l.url));
+  if (links.length) document.querySelectorAll(".sns").forEach((box) => {
+    box.innerHTML = links.map((l) =>
+      '<a href="' + l.url + '" target="_blank" rel="noopener me" aria-label="' + l.name + '" title="' + l.name + '">' +
+      '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="' + l.icon + '"/></svg></a>').join("");
+  });
+
   /* ---------- Works category filter ---------- */
   const filterTrack = document.getElementById("works-filter");
   const groupsWrap = document.getElementById("works-groups");
@@ -121,7 +129,6 @@
     const status = document.getElementById("works-filter-status");
     const catColor = {
       all: "var(--cyan)",
-      ygo: "var(--gold)",
       orica: "var(--magenta)",
       game: "var(--cyan)",
       ai: "#b18cff",
@@ -235,18 +242,7 @@
     // Optional deep link: ?works=orica or #works-orica
     const params = new URLSearchParams(location.search);
     const fromHash = (location.hash.match(/^#works-(\w+)$/) || [])[1];
-    // 旧カテゴリー名（本物の遊戯王 = real）は「遊戯王 = ygo」へ読み替え
-    const legacy = { real: "ygo" };
-    let wanted = params.get("works") || fromHash;
-    if (wanted && legacy[wanted]) {
-      wanted = legacy[wanted];
-      if (params.get("works")) {
-        params.set("works", wanted);
-        history.replaceState(null, "", location.pathname + "?" + params.toString() + location.hash);
-      } else {
-        history.replaceState(null, "", location.pathname + location.search + "#works-" + wanted);
-      }
-    }
+    const wanted = params.get("works") || fromHash;
     const wantedTab = wanted && tabs.find((t) => t.dataset.filter === wanted);
     if (wantedTab) {
       current = "all";
