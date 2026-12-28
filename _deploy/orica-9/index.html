@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120f1d">
+  <meta name="description" content="名前から「〇〇を構成する9枚」のオリカを作って、画像で保存・シェア。非公式ファンメイド。">
+  <title>私を構成する9枚（オリカ版）</title>
+  <link rel="canonical" href="https://orica-9.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="私を構成する9枚（オリカ版）">
+  <meta property="og:title" content="私を構成する9枚（オリカ版）">
+  <meta property="og:description" content="名前から「〇〇を構成する9枚」のオリカを作って、画像で保存・シェア。非公式ファンメイド。">
+  <meta property="og:url" content="https://orica-9.pages.dev/">
+  <meta property="og:image" content="https://orica-9.pages.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="私を構成する9枚（オリカ版）">
+  <meta name="twitter:description" content="名前から「〇〇を構成する9枚」のオリカを作って、画像で保存・シェア。非公式ファンメイド。">
+  <meta name="twitter:image" content="https://orica-9.pages.dev/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 59 86'%3E%3Crect width='59' height='86' rx='4' fill='%232a1060'/%3E%3Crect x='5' y='5' width='49' height='76' rx='2' fill='none' stroke='%23ffcc4d' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="a/app.a1c7954a06.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9800194060735513" crossorigin="anonymous"></script>
+  <style>
+footer .legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 8px 0 4px; font-size: 12px; line-height: 1.8; }
+footer .legal-links a { color: var(--muted, #a9a1c2); text-decoration: underline; text-underline-offset: 2px; }
+footer .legal-links a:hover { color: var(--ink, #f3eefc); }
+.legal { max-width: 760px; margin: 0 auto; padding: 8px 16px 32px; font-size: 15px; line-height: 1.8; }
+.legal h2 { font-size: 18px; margin: 26px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #ffffff1f; }
+.legal p, .legal li { color: #ddd6f0; }
+.legal a { color: var(--accent, #ffcc4d); word-break: break-all; }
+.legal ul { padding-left: 1.3em; }
+.legal dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.legal dt { color: var(--muted, #a9a1c2); }
+.legal dd { margin: 0; }
+.legal .date { color: var(--muted, #a9a1c2); font-size: 13px; }
+.legal .back { margin-top: 28px; text-align: center; }
+@media (max-width: 480px) { .legal dl { grid-template-columns: 1fr; gap: 0 0; } .legal dd { margin-bottom: 8px; } }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1>私を構成する9枚</h1>
+    <p class="tagline">名前から、あなたを形づくる9枚のオリカを。気に入らないマスは引き直せます。</p>
+  </header>
+  <main class="nine-main">
+    <form id="form" class="panel entry" autocomplete="off" novalidate>
+      <label for="in-name">名前 または X のハンドル／プロフィールURL</label>
+      <div class="row nowrap">
+        <input id="in-name" type="text" maxlength="80" placeholder="例：ジーノ ／ @geeeeeeno" enterkeyhint="go">
+        <button id="btn-make" class="btn primary" type="submit">9枚を作る</button>
+      </div>
+      <p class="hint" id="parse-hint" aria-live="polite"></p>
+    </form>
+    <section class="board-wrap" id="board-wrap" hidden>
+      <h2 class="board-title" id="board-title"></h2>
+      <div class="board" id="board"></div>
+      <p class="note center">カードはドラッグで並べ替えられます（タップで2枚選んでも入れ替わります）。「↻」でそのマスだけ引き直し。</p>
+      <div class="row center actions">
+        <button id="btn-save" class="btn" type="button">画像を保存</button>
+        <button id="btn-share" class="btn x" type="button">Xでシェア</button>
+        <button id="btn-sheet" class="btn share-sheet" type="button" hidden>画像つきで共有</button>
+        <button id="btn-all" class="btn ghost" type="button">ぜんぶ引き直す</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="site-links"></div>
+    <p>非公式のファンメイドです。</p>
+    <p>公式のロゴ・枠画像は使っていません。枠・加工・イラスト・効果音・BGM はこのサイトのオリジナルです。</p>
+    <p>カードの文字のフォント：Kaisei Tokumin・Zen Old Mincho・Cinzel（いずれも SIL Open Font License 1.1。<a href="fonts/LICENSE.txt">ライセンス</a>）。</p>
+    <p>レアリティの確率は、このアプリ独自の確率です。実在の商品の封入率ではありません。</p>
+      <nav class="legal-links" aria-label="サイト情報"><a href="privacy.html">プライバシーポリシー</a><a href="about.html">運営者情報</a><a href="contact.html">お問い合わせ</a></nav>
+  </footer>
+
+  <script src="a/app.e1ac80ed02.js"></script>
+</body>
+</html>
