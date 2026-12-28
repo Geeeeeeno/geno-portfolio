@@ -171,16 +171,18 @@
         <header class="section-header reveal">
           <p class="section-tag">Works</p>
           <h2>制作物</h2>
-          <p class="section-lead">遊戯王カードで遊ぶアプリと、オリカを作るアプリ。どれもブラウザでそのまま開けます。</p>
+          <p class="section-lead">遊戯王カードで遊ぶアプリ、オリカを作るアプリ、ちょっと笑えるWebサービスとゲーム。どれもブラウザでそのまま開けます。</p>
         </header>
 
         <!-- Category filter -->
         <div class="works-filter reveal" role="group" aria-label="カテゴリーで絞り込み">
           <div class="works-filter-track" id="works-filter">
             <span class="works-filter-indicator" aria-hidden="true"></span>
-            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true" aria-controls="works-groups">すべて<span class="filter-count">4</span></button>
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true" aria-controls="works-groups">すべて<span class="filter-count">8</span></button>
             <button type="button" class="filter-tab" data-filter="ygo" data-cat="ygo" aria-pressed="false" aria-controls="works-groups">遊戯王<span class="filter-count">2</span></button>
             <button type="button" class="filter-tab" data-filter="orica" data-cat="orica" aria-pressed="false" aria-controls="works-groups">オリカ<span class="filter-count">2</span></button>
+            <button type="button" class="filter-tab" data-filter="web" data-cat="web" aria-pressed="false" aria-controls="works-groups">Webサービス<span class="filter-count">3</span></button>
+            <button type="button" class="filter-tab" data-filter="game" data-cat="game" aria-pressed="false" aria-controls="works-groups">ゲーム<span class="filter-count">1</span></button>
           </div>
         </div>
         <p class="works-filter-status visually-hidden" id="works-filter-status" aria-live="polite"></p>
@@ -324,7 +326,143 @@
             </div>
           </section>
 
+          <!-- Webサービス -->
+          <section class="work-group" data-cat="web" aria-labelledby="cat-web">
+            <header class="work-group-head reveal">
+              <span class="work-group-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 8.5h17" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="6.5" r=".8" fill="currentColor"/><circle cx="8.4" cy="6.5" r=".8" fill="currentColor"/><path d="M7 14.5c1.2 1.6 2.8 2.4 5 2.4s3.8-.8 5-2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="11.6" r=".9" fill="currentColor"/><circle cx="15" cy="11.6" r=".9" fill="currentColor"/></svg></span>
+              <div class="work-group-text">
+                <p class="work-group-en">Web Services</p>
+                <h3 class="work-group-title" id="cat-web">Webサービス</h3>
+                <p class="work-group-note">日報を大げさにしたり、褒め言葉を引いたり、話題を配ったり。ちょっと笑える小さなWebサービス。</p>
+              </div>
+              <p class="work-group-count"><span>3</span> works</p>
+            </header>
+            <div class="featured-grid">
+            <!-- 日報の盛り具合スライダー -->
+            <article data-work="nippo-slider" class="featured-card reveal tilt-card">
+              <div class="featured-media mockup-stack">
+                <img
+                  class="mockup-desktop"
+                  src="assets/img/nippo-slider-desktop.webp"
+                  width="1200"
+                  height="750"
+                  alt="日報の盛り具合スライダー — デスクトップ画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="mockup-mobile"
+                  src="assets/img/nippo-slider-mobile.webp"
+                  width="420"
+                  height="909"
+                  alt="日報の盛り具合スライダー — スマートフォン画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="featured-shine" aria-hidden="true"></div>
+              </div>
+              <div class="featured-body">
+                <h3 class="work-title"><a class="card-link" href="https://nippo-slider.pages.dev/" target="_blank" rel="noopener">日報の盛り具合スライダー</a></h3>
+              </div>
+            </article>
+            <!-- 褒め言葉ガチャ -->
+            <article data-work="homekotoba-gacha" class="featured-card reveal tilt-card" style="--delay:0.1s">
+              <div class="featured-media mockup-stack">
+                <img
+                  class="mockup-desktop"
+                  src="assets/img/homekotoba-gacha-desktop.webp"
+                  width="1200"
+                  height="750"
+                  alt="褒め言葉ガチャ — デスクトップ画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="mockup-mobile"
+                  src="assets/img/homekotoba-gacha-mobile.webp"
+                  width="420"
+                  height="909"
+                  alt="褒め言葉ガチャ — スマートフォン画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="featured-shine" aria-hidden="true"></div>
+              </div>
+              <div class="featured-body">
+                <h3 class="work-title"><a class="card-link" href="https://homekotoba-gacha.pages.dev/" target="_blank" rel="noopener">褒め言葉ガチャ</a></h3>
+              </div>
+            </article>
+            <!-- 1on1の話題カード -->
+            <article data-work="topic-cards" class="featured-card reveal tilt-card" style="--delay:0.2s">
+              <div class="featured-media mockup-stack">
+                <img
+                  class="mockup-desktop"
+                  src="assets/img/topic-cards-desktop.webp"
+                  width="1200"
+                  height="750"
+                  alt="1on1の話題カード — デスクトップ画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="mockup-mobile"
+                  src="assets/img/topic-cards-mobile.webp"
+                  width="420"
+                  height="909"
+                  alt="1on1の話題カード — スマートフォン画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="featured-shine" aria-hidden="true"></div>
+              </div>
+              <div class="featured-body">
+                <h3 class="work-title"><a class="card-link" href="https://topic-cards.geno-orica.workers.dev/" target="_blank" rel="noopener">1on1の話題カード</a></h3>
+              </div>
+            </article>
+            </div>
+          </section>
+
           <!-- ゲーム -->
+          <section class="work-group" data-cat="game" aria-labelledby="cat-game">
+            <header class="work-group-head reveal">
+              <span class="work-group-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7.5 7.5h9a4.5 4.5 0 014.4 5.4l-.7 3.4a2.3 2.3 0 01-3.9 1.1L14.5 15h-5l-1.8 2.4a2.3 2.3 0 01-3.9-1.1l-.7-3.4A4.5 4.5 0 017.5 7.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 10.2v3M6.5 11.7h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="15.6" cy="10.8" r=".9" fill="currentColor"/><circle cx="17.2" cy="12.6" r=".9" fill="currentColor"/></svg></span>
+              <div class="work-group-text">
+                <p class="work-group-en">Games</p>
+                <h3 class="work-group-title" id="cat-game">ゲーム</h3>
+                <p class="work-group-note">ブラウザでそのまま遊べるゲーム。</p>
+              </div>
+              <p class="work-group-count"><span>1</span> works</p>
+            </header>
+            <div class="featured-grid">
+            <!-- NOISE CITY -->
+            <article data-work="noise-city" class="featured-card reveal tilt-card">
+              <div class="featured-media mockup-stack">
+                <img
+                  class="mockup-desktop"
+                  src="assets/img/noise-city-desktop.webp"
+                  width="1200"
+                  height="750"
+                  alt="NOISE CITY — デスクトップ画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="mockup-mobile"
+                  src="assets/img/noise-city-mobile.webp"
+                  width="420"
+                  height="909"
+                  alt="NOISE CITY — スマートフォン画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="featured-shine" aria-hidden="true"></div>
+              </div>
+              <div class="featured-body">
+                <h3 class="work-title"><a class="card-link" href="https://noise-city.pages.dev/" target="_blank" rel="noopener">NOISE CITY</a></h3>
+              </div>
+            </article>
+            </div>
+          </section>
 
         </div>
       </div>
