@@ -5,159 +5,6 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Sky canvas ---------- */
-  const canvas = document.getElementById("sky-canvas");
-  const ctx = canvas ? canvas.getContext("2d") : null;
-  let stars = [];
-  let particles = [];
-  let rafId = 0;
-  let running = false;
-  let dpr = 1;
-  let w = 0;
-  let h = 0;
-
-  function particleCount() {
-    const area = w * h;
-    if (area < 400000) return 18;
-    if (area < 900000) return 28;
-    return 40;
-  }
-
-  function starCount() {
-    const area = w * h;
-    if (area < 400000) return 60;
-    if (area < 900000) return 100;
-    return 140;
-  }
-
-  function resizeCanvas() {
-    if (!canvas || !ctx) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    canvas.style.width = w + "px";
-    canvas.style.height = h + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    stars = Array.from({ length: starCount() }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.4 + 0.3,
-      a: Math.random() * 0.7 + 0.2,
-      tw: Math.random() * Math.PI * 2,
-      sp: Math.random() * 0.02 + 0.008,
-    }));
-
-    particles = Array.from({ length: particleCount() }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 2 + 0.8,
-      vx: (Math.random() - 0.5) * 0.15,
-      vy: -Math.random() * 0.25 - 0.05,
-      a: Math.random() * 0.35 + 0.1,
-      hue: Math.random() > 0.5 ? 320 : 185,
-    }));
-  }
-
-  function drawSky(t) {
-    if (!ctx) return;
-    ctx.clearRect(0, 0, w, h);
-
-    for (const s of stars) {
-      s.tw += s.sp;
-      const alpha = s.a * (0.55 + 0.45 * Math.sin(s.tw));
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(232, 234, 240, ${alpha})`;
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.y < -10) {
-        p.y = h + 10;
-        p.x = Math.random() * w;
-      }
-      if (p.x < -10) p.x = w + 10;
-      if (p.x > w + 10) p.x = -10;
-
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-      g.addColorStop(0, `hsla(${p.hue}, 90%, 65%, ${p.a})`);
-      g.addColorStop(1, `hsla(${p.hue}, 90%, 65%, 0)`);
-      ctx.beginPath();
-      ctx.fillStyle = g;
-      ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    rafId = requestAnimationFrame(drawSky);
-  }
-
-  function startSky() {
-    if (running || reduceMotion || !ctx) return;
-    running = true;
-    rafId = requestAnimationFrame(drawSky);
-  }
-
-  function stopSky() {
-    running = false;
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = 0;
-  }
-
-  if (canvas && ctx && !reduceMotion) {
-    resizeCanvas();
-    startSky();
-    window.addEventListener("resize", () => {
-      resizeCanvas();
-    });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopSky();
-      else startSky();
-    });
-  } else if (canvas && ctx && reduceMotion) {
-    resizeCanvas();
-    // Static star field
-    ctx.clearRect(0, 0, w, h);
-    for (const s of stars) {
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(232, 234, 240, ${s.a})`;
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  /* ---------- Cursor glow ---------- */
-  const glow = document.getElementById("cursor-glow");
-  if (glow && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-    let gx = 0;
-    let gy = 0;
-    let tx = 0;
-    let ty = 0;
-    let glowRaf = 0;
-
-    function tickGlow() {
-      gx += (tx - gx) * 0.12;
-      gy += (ty - gy) * 0.12;
-      glow.style.transform = `translate(${gx}px, ${gy}px)`;
-      glowRaf = requestAnimationFrame(tickGlow);
-    }
-
-    window.addEventListener("pointermove", (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      glow.classList.add("is-active");
-      if (!glowRaf) glowRaf = requestAnimationFrame(tickGlow);
-    });
-
-    window.addEventListener("pointerleave", () => {
-      glow.classList.remove("is-active");
-    });
-  }
-
   /* ---------- Header scroll ---------- */
   const header = document.getElementById("site-header");
   function onScrollHeader() {
@@ -220,7 +67,7 @@
   });
 
   /* ---------- Nav highlight ---------- */
-  const sections = ["about", "works", "gallery"]
+  const sections = ["works", "about"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const navLinks = document.querySelectorAll("[data-nav]");
@@ -451,23 +298,6 @@
     });
   }
 
-  /* ---------- 3D tilt on featured cards ---------- */
-  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".tilt-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        const rx = (0.5 - y) * 8;
-        const ry = (x - 0.5) * 10;
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-    });
-  }
-
   /* ---------- Lightbox ---------- */
   const galleryItems = Array.from(document.querySelectorAll(".masonry-item"));
   const lightbox = document.getElementById("lightbox");
@@ -564,3 +394,4 @@
     });
   }
 })();
+
