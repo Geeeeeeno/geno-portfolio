@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GENO / ジーノ — 遊戯王・オリカのWebアプリのポートフォリオ</title>
   <meta name="description" content="ジーノ（GENO）のポートフォリオ。遊戯王カードやオリカを使ったWebアプリをまとめています。">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f3f7ff">
   <link rel="canonical" href="https://geno-portfolio.pages.dev/">
   <meta property="og:site_name" content="GENO / ジーノ">
   <meta property="og:title" content="GENO / ジーノ — 遊戯王・オリカのWebアプリ">
@@ -30,6 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300..900&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="design.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,13 +58,11 @@
 <body>
   <a class="skip-link" href="#main">メインコンテンツへ</a>
 
-  <canvas id="sky-canvas" aria-hidden="true"></canvas>
   <div class="aurora" aria-hidden="true">
     <div class="aurora-blob aurora-blob--1"></div>
     <div class="aurora-blob aurora-blob--2"></div>
     <div class="aurora-blob aurora-blob--3"></div>
   </div>
-  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
     <a href="#hero" class="logo" aria-label="GENO トップへ">
@@ -78,9 +77,9 @@
 
     <nav class="nav-desktop" aria-label="メインナビゲーション">
       <ul>
-        <li><a href="#about" data-nav="about">About</a></li>
-        <li><a href="#works" data-nav="works">Works</a></li>
-        <li><a href="about.html" data-nav="profile">Profile</a></li>
+        <li><a href="#works" data-nav="works">制作物</a></li>
+        <li><a href="#about" data-nav="about">自己紹介</a></li>
+        <li><a href="about.html" data-nav="profile">プロフィール</a></li>
       </ul>
     </nav>
 
@@ -96,9 +95,9 @@
 
   <nav class="nav-mobile" id="nav-mobile" aria-label="モバイルナビゲーション" hidden>
     <ul>
-      <li><a href="#about" data-nav="about">About</a></li>
-      <li><a href="#works" data-nav="works">Works</a></li>
-      <li><a href="about.html" data-nav="profile">Profile</a></li>
+      <li><a href="#works" data-nav="works">制作物</a></li>
+        <li><a href="#about" data-nav="about">自己紹介</a></li>
+      <li><a href="about.html" data-nav="profile">プロフィール</a></li>
     </ul>
   </nav>
 
@@ -112,19 +111,223 @@
           <span class="hero-sub">ジーノ</span>
         </h1>
         <p class="hero-body reveal-hero">
-          テクノロジーとクリエイティブで面白いものを作り続けている人間です。
+          テクノロジーとクリエイティブで面白いものを作り続けている人間です。<br>
           ゲームと自動化とコードが好き。
         </p>
         <div class="hero-cta reveal-hero">
           <a href="#works" class="btn btn-primary">
-            Works を見る
+            制作物を見る
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a href="about.html" class="btn btn-outline">自己紹介を見る</a>
         </div>
+        <div class="sns reveal-hero"><a href="https://x.com/Genogeno_rex" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></div>
       </div>
 
       
+      <div class="deck-stage" role="group" aria-label="作品カード">
+        <ul class="deck" id="deck">
+          <li class="deck-card">
+            <a class="deck-link" href="https://card-pack-dpk.pages.dev/" target="_blank" rel="noopener" draggable="false">
+              <img src="assets/img/orica-pack-mobile.webp" width="420" height="909" alt="" decoding="async" draggable="false">
+              <span class="deck-label">パック開封<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7 5h8v8M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </li>
+          <li class="deck-card">
+            <a class="deck-link" href="https://orica-maker.pages.dev/" target="_blank" rel="noopener" draggable="false">
+              <img src="assets/img/orica-maker-mobile.webp" width="420" height="909" alt="" decoding="async" draggable="false">
+              <span class="deck-label">オリカメーカー<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7 5h8v8M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </li>
+          <li class="deck-card">
+            <a class="deck-link" href="https://card-real9.pages.dev/" target="_blank" rel="noopener" draggable="false">
+              <img src="assets/img/orica-real9-mobile.webp" width="420" height="909" alt="" decoding="async" draggable="false">
+              <span class="deck-label">本物カードで9枚<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7 5h8v8M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </li>
+          <li class="deck-card">
+            <a class="deck-link" href="https://orica-9.pages.dev/" target="_blank" rel="noopener" draggable="false">
+              <img src="assets/img/orica-9-mobile.webp" width="420" height="909" alt="" decoding="async" draggable="false">
+              <span class="deck-label">私を構成する9枚（オリカ）<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7 5h8v8M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </li>
+        </ul>
+        <div class="deck-nav" id="deck-nav" hidden>
+          <button type="button" class="deck-dot" aria-label="パック開封を前に出す"></button>
+          <button type="button" class="deck-dot" aria-label="オリカメーカーを前に出す"></button>
+          <button type="button" class="deck-dot" aria-label="本物カードで9枚を前に出す"></button>
+          <button type="button" class="deck-dot" aria-label="私を構成する9枚（オリカ）を前に出す"></button>
+          <button type="button" class="deck-play" aria-pressed="false" aria-label="カードの自動めくりを止める">
+            <svg class="i-pause" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 5v10M13 5v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <svg class="i-play" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4.8v10.4L15 10z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section id="works" class="section works">
+      <div class="section-inner">
+        <header class="section-header reveal">
+          <p class="section-tag">Works</p>
+          <h2>制作物</h2>
+          <p class="section-lead">遊戯王カードで遊ぶアプリと、オリカを作るアプリ。どれもブラウザでそのまま開けます。</p>
+        </header>
+
+        <!-- Category filter -->
+        <div class="works-filter reveal" role="group" aria-label="カテゴリーで絞り込み">
+          <div class="works-filter-track" id="works-filter">
+            <span class="works-filter-indicator" aria-hidden="true"></span>
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true" aria-controls="works-groups">すべて<span class="filter-count">4</span></button>
+            <button type="button" class="filter-tab" data-filter="ygo" data-cat="ygo" aria-pressed="false" aria-controls="works-groups">遊戯王<span class="filter-count">2</span></button>
+            <button type="button" class="filter-tab" data-filter="orica" data-cat="orica" aria-pressed="false" aria-controls="works-groups">オリカ<span class="filter-count">2</span></button>
+          </div>
+        </div>
+        <p class="works-filter-status visually-hidden" id="works-filter-status" aria-live="polite"></p>
+
+        <div class="works-groups" id="works-groups">
+          <!-- 遊戯王 -->
+          <section class="work-group" data-cat="ygo" aria-labelledby="cat-ygo">
+            <header class="work-group-head reveal">
+              <span class="work-group-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="7.5" y="3.5" width="11" height="15" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(8 13 11)"/><rect x="4.5" y="5" width="11" height="15" rx="1.6" fill="var(--bg-card-solid)" stroke="currentColor" stroke-width="1.5"/><rect x="6.6" y="7.2" width="6.8" height="5.6" rx=".6" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M6.8 15h6.4M6.8 17.2h4.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>
+              <div class="work-group-text">
+                <p class="work-group-en">Yu-Gi-Oh!</p>
+                <h3 class="work-group-title" id="cat-ygo">遊戯王</h3>
+                <p class="work-group-note">遊戯王カードで遊ぶ、非公式ファンメイドのWebアプリ。</p>
+              </div>
+              <p class="work-group-count"><span>2</span> works</p>
+            </header>
+            <div class="featured-grid">
+            <!-- パック開封（いちばんのお気に入り） -->
+            <article data-work="orica-pack" class="featured-card reveal tilt-card">
+              <div class="featured-media mockup-stack">
+                <img
+                  class="mockup-desktop"
+                  src="assets/img/orica-pack-desktop.webp"
+                  width="1200"
+                  height="750"
+                  alt="パック開封 — デスクトップ画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="mockup-mobile"
+                  src="assets/img/orica-pack-mobile.webp"
+                  width="420"
+                  height="909"
+                  alt="パック開封 — スマートフォン画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="featured-shine" aria-hidden="true"></div>
+              </div>
+              <div class="featured-body">
+                <h3 class="work-title"><a class="card-link" href="https://card-pack-dpk.pages.dev/" target="_blank" rel="noopener">パック開封</a></h3>
+              </div>
+            </article>
+            <!-- 本物カードで9枚 -->
+            <article data-work="orica-real9" class="featured-card reveal tilt-card" style="--delay:0.1s">
+              <div class="featured-media mockup-stack">
+                <img
+                  class="mockup-desktop"
+                  src="assets/img/orica-real9-desktop.webp"
+                  width="1200"
+                  height="750"
+                  alt="本物カードで9枚 — デスクトップ画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="mockup-mobile"
+                  src="assets/img/orica-real9-mobile.webp"
+                  width="420"
+                  height="909"
+                  alt="本物カードで9枚 — スマートフォン画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="featured-shine" aria-hidden="true"></div>
+              </div>
+              <div class="featured-body">
+                <h3 class="work-title"><a class="card-link" href="https://card-real9.pages.dev/" target="_blank" rel="noopener">本物カードで9枚</a></h3>
+              </div>
+            </article>
+            </div>
+          </section>
+
+          <!-- オリカ -->
+          <section class="work-group" data-cat="orica" aria-labelledby="cat-orica">
+            <header class="work-group-head reveal">
+              <span class="work-group-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4.5" y="3.5" width="11.5" height="16" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 7.5h6.5M7 10h4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M14.2 19.6l1-3.4 5.2-5.2a1.3 1.3 0 011.9 1.9l-5.2 5.2z" fill="var(--bg-card-solid)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.5 14.2l.7 1.4 1.4.7-1.4.7-.7 1.4-.7-1.4-1.4-.7 1.4-.7z" fill="currentColor"/></svg></span>
+              <div class="work-group-text">
+                <p class="work-group-en">Original Cards</p>
+                <h3 class="work-group-title" id="cat-orica">オリカ</h3>
+                <p class="work-group-note">遊戯王風のオリジナルカード（オリカ）を作って遊ぶ、非公式ファンメイドのWebアプリ。</p>
+              </div>
+              <p class="work-group-count"><span>2</span> works</p>
+            </header>
+            <div class="featured-grid">
+            <!-- オリカメーカー -->
+            <article data-work="orica-maker" class="featured-card reveal tilt-card">
+              <div class="featured-media mockup-stack">
+                <img
+                  class="mockup-desktop"
+                  src="assets/img/orica-maker-desktop.webp"
+                  width="1200"
+                  height="750"
+                  alt="オリカメーカー — デスクトップ画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="mockup-mobile"
+                  src="assets/img/orica-maker-mobile.webp"
+                  width="420"
+                  height="909"
+                  alt="オリカメーカー — スマートフォン画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="featured-shine" aria-hidden="true"></div>
+              </div>
+              <div class="featured-body">
+                <h3 class="work-title"><a class="card-link" href="https://orica-maker.pages.dev/" target="_blank" rel="noopener">オリカメーカー</a></h3>
+              </div>
+            </article>
+            <!-- 私を構成する9枚（オリカ） -->
+            <article data-work="orica-9" class="featured-card reveal tilt-card" style="--delay:0.1s">
+              <div class="featured-media mockup-stack">
+                <img
+                  class="mockup-desktop"
+                  src="assets/img/orica-9-desktop.webp"
+                  width="1200"
+                  height="750"
+                  alt="私を構成する9枚（オリカ） — デスクトップ画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="mockup-mobile"
+                  src="assets/img/orica-9-mobile.webp"
+                  width="420"
+                  height="909"
+                  alt="私を構成する9枚（オリカ） — スマートフォン画面のスクリーンショット"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="featured-shine" aria-hidden="true"></div>
+              </div>
+              <div class="featured-body">
+                <h3 class="work-title"><a class="card-link" href="https://orica-9.pages.dev/" target="_blank" rel="noopener">私を構成する9枚（オリカ）</a></h3>
+              </div>
+            </article>
+            </div>
+          </section>
+
+          <!-- ゲーム -->
+
+        </div>
+      </div>
     </section>
 
     <!-- ABOUT -->
@@ -202,282 +405,6 @@
       </div>
     </section>
 
-    <!-- WORKS -->
-    <section id="works" class="section works">
-      <div class="section-inner">
-        <header class="section-header reveal">
-          <p class="section-tag">Works</p>
-          <h2>制作物</h2>
-          <p class="section-lead">遊戯王カードを使ったWebアプリ、オリカのWebアプリ、アーカイブの実験作まで。カテゴリーごとに見られます。</p>
-        </header>
-
-        <!-- Category filter -->
-        <div class="works-filter reveal" role="group" aria-label="カテゴリーで絞り込み">
-          <div class="works-filter-track" id="works-filter">
-            <span class="works-filter-indicator" aria-hidden="true"></span>
-            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true" aria-controls="works-groups">すべて<span class="filter-count">9</span></button>
-            <button type="button" class="filter-tab" data-filter="ygo" data-cat="ygo" aria-pressed="false" aria-controls="works-groups">遊戯王<span class="filter-count">2</span></button>
-            <button type="button" class="filter-tab" data-filter="orica" data-cat="orica" aria-pressed="false" aria-controls="works-groups">オリカ<span class="filter-count">2</span></button>
-            
-            
-            <button type="button" class="filter-tab" data-filter="archive" data-cat="archive" aria-pressed="false" aria-controls="works-groups">アーカイブ<span class="filter-count">5</span></button>
-          </div>
-        </div>
-        <p class="works-filter-status visually-hidden" id="works-filter-status" aria-live="polite"></p>
-
-        <div class="works-groups" id="works-groups">
-          <!-- 遊戯王 -->
-          <section class="work-group" data-cat="ygo" aria-labelledby="cat-ygo">
-            <header class="work-group-head reveal">
-              <span class="work-group-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="7.5" y="3.5" width="11" height="15" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(8 13 11)"/><rect x="4.5" y="5" width="11" height="15" rx="1.6" fill="var(--bg-card-solid)" stroke="currentColor" stroke-width="1.5"/><rect x="6.6" y="7.2" width="6.8" height="5.6" rx=".6" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M6.8 15h6.4M6.8 17.2h4.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>
-              <div class="work-group-text">
-                <p class="work-group-en">Yu-Gi-Oh!</p>
-                <h3 class="work-group-title" id="cat-ygo">遊戯王</h3>
-                <p class="work-group-note">遊戯王カードで遊ぶ、非公式ファンメイドのWebアプリ。</p>
-              </div>
-              <p class="work-group-count"><span>2</span> works</p>
-            </header>
-            <div class="featured-grid">
-            <!-- パック開封（いちばんのお気に入り） -->
-            <article data-work="orica-pack" class="featured-card reveal tilt-card">
-              <div class="featured-media mockup-stack">
-                <img
-                  class="mockup-desktop"
-                  src="assets/img/orica-pack-desktop.webp"
-                  width="1200"
-                  height="750"
-                  alt="パック開封 — デスクトップ画面のスクリーンショット"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <img
-                  class="mockup-mobile"
-                  src="assets/img/orica-pack-mobile.webp"
-                  width="420"
-                  height="909"
-                  alt="パック開封 — スマートフォン画面のスクリーンショット"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <div class="featured-shine" aria-hidden="true"></div>
-              </div>
-              <div class="featured-body">
-                <div class="work-badges"><p class="work-badge">Featured</p><p class="work-badge work-badge--wip">作り替え中</p></div>
-                <h3 class="work-title">パック開封</h3>
-                <p class="work-desc">指でなぞってパックを開ける演出が楽しめるパック開封アプリ。第1期〜第13期のパックを収録し、中身は本物の遊戯王カード5枚で、26種類のレアリティのキラ加工つき。BGMと効果音つき。現在作り替え中です。</p>
-                <ul class="work-tags">
-                  <li>本物カード</li>
-                  <li>パック開封演出</li>
-                  <li>なぞって開封</li>
-                  <li>BGM・効果音</li>
-                </ul>
-                <div class="work-links">
-                  <a href="https://card-pack-dpk.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                    <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 12v4a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Open
-                  </a>
-                </div>
-              </div>
-            </article>
-            <!-- 本物カードで9枚 -->
-            <article data-work="orica-real9" class="featured-card reveal tilt-card" style="--delay:0.1s">
-              <div class="featured-media mockup-stack">
-                <img
-                  class="mockup-desktop"
-                  src="assets/img/orica-real9-desktop.webp"
-                  width="1200"
-                  height="750"
-                  alt="本物カードで9枚 — デスクトップ画面のスクリーンショット"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <img
-                  class="mockup-mobile"
-                  src="assets/img/orica-real9-mobile.webp"
-                  width="420"
-                  height="909"
-                  alt="本物カードで9枚 — スマートフォン画面のスクリーンショット"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <div class="featured-shine" aria-hidden="true"></div>
-              </div>
-              <div class="featured-body">
-                <p class="work-badge">Featured</p>
-                <h3 class="work-title">本物カードで9枚</h3>
-                <p class="work-desc">遊戯王カードから自分好みの9枚を選んで、1枚の画像にまとめるWebアプリ。ドラッグやスワイプでマスに入れるだけ。</p>
-                <ul class="work-tags">
-                  <li>本物カード</li>
-                  <li>ドラッグ・スワイプ</li>
-                  <li>絞り込み検索</li>
-                  <li>リンクマーカー</li>
-                  <li>シェア画像</li>
-                </ul>
-                <div class="work-links">
-                  <a href="https://card-real9.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                    <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 12v4a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Open
-                  </a>
-                </div>
-              </div>
-            </article>
-            </div>
-          </section>
-
-          <!-- オリカ -->
-          <section class="work-group" data-cat="orica" aria-labelledby="cat-orica">
-            <header class="work-group-head reveal">
-              <span class="work-group-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4.5" y="3.5" width="11.5" height="16" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 7.5h6.5M7 10h4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M14.2 19.6l1-3.4 5.2-5.2a1.3 1.3 0 011.9 1.9l-5.2 5.2z" fill="var(--bg-card-solid)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.5 14.2l.7 1.4 1.4.7-1.4.7-.7 1.4-.7-1.4-1.4-.7 1.4-.7z" fill="currentColor"/></svg></span>
-              <div class="work-group-text">
-                <p class="work-group-en">Original Cards</p>
-                <h3 class="work-group-title" id="cat-orica">オリカ</h3>
-                <p class="work-group-note">遊戯王風のオリジナルカード（オリカ）を作って遊ぶ、非公式ファンメイドのWebアプリ。</p>
-              </div>
-              <p class="work-group-count"><span>2</span> works</p>
-            </header>
-            <div class="featured-grid">
-            <!-- オリカメーカー -->
-            <article data-work="orica-maker" class="featured-card reveal tilt-card">
-              <div class="featured-media mockup-stack">
-                <img
-                  class="mockup-desktop"
-                  src="assets/img/orica-maker-desktop.webp"
-                  width="1200"
-                  height="750"
-                  alt="オリカメーカー — デスクトップ画面のスクリーンショット"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <img
-                  class="mockup-mobile"
-                  src="assets/img/orica-maker-mobile.webp"
-                  width="420"
-                  height="909"
-                  alt="オリカメーカー — スマートフォン画面のスクリーンショット"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <div class="featured-shine" aria-hidden="true"></div>
-              </div>
-              <div class="featured-body">
-                <p class="work-badge">Featured</p>
-                <h3 class="work-title">オリカメーカー</h3>
-                <p class="work-desc">名前や@ハンドルから、遊戯王風のオリジナルカードを1枚作るWebアプリ。26種類のレアリティがランダムで出現。PNG保存とXシェアに対応。</p>
-                <ul class="work-tags">
-                  <li>遊戯王風</li>
-                  <li>26種レアリティ</li>
-                  <li>PNG保存</li>
-                  <li>Xシェア</li>
-                </ul>
-                <div class="work-links">
-                  <a href="https://orica-maker.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                    <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 12v4a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Open
-                  </a>
-                  <a href="https://orica-maker.pages.dev/rarities.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-                    <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.1" fill="currentColor"/><circle cx="3.5" cy="10" r="1.1" fill="currentColor"/><circle cx="3.5" cy="15" r="1.1" fill="currentColor"/></svg>
-                    レアリティ一覧
-                  </a>
-                </div>
-              </div>
-            </article>
-            <!-- 私を構成する9枚（オリカ） -->
-            <article data-work="orica-9" class="featured-card reveal tilt-card" style="--delay:0.1s">
-              <div class="featured-media mockup-stack">
-                <img
-                  class="mockup-desktop"
-                  src="assets/img/orica-9-desktop.webp"
-                  width="1200"
-                  height="750"
-                  alt="私を構成する9枚（オリカ） — デスクトップ画面のスクリーンショット"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <img
-                  class="mockup-mobile"
-                  src="assets/img/orica-9-mobile.webp"
-                  width="420"
-                  height="909"
-                  alt="私を構成する9枚（オリカ） — スマートフォン画面のスクリーンショット"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <div class="featured-shine" aria-hidden="true"></div>
-              </div>
-              <div class="featured-body">
-                <p class="work-badge">Featured</p>
-                <h3 class="work-title">私を構成する9枚（オリカ）</h3>
-                <p class="work-desc">3×3に並んだ9枚のオリカを、1枚のシェア画像にまとめるWebアプリ。</p>
-                <ul class="work-tags">
-                  <li>遊戯王風</li>
-                  <li>3×3</li>
-                  <li>シェア画像</li>
-                </ul>
-                <div class="work-links">
-                  <a href="https://orica-9.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                    <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 12v4a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Open
-                  </a>
-                </div>
-              </div>
-            </article>
-            </div>
-          </section>
-
-          <!-- ゲーム -->
-          
-
-                    
-
-          <!-- アーカイブ -->
-          <section class="work-group" data-cat="archive" aria-labelledby="cat-archive">
-            <header class="work-group-head reveal">
-              <span class="work-group-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 7h17v12.5h-17zM3.5 7l2.4-2.5h12.2L20.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-              <div class="work-group-text">
-                <p class="work-group-en">Archive</p>
-                <h3 class="work-group-title" id="cat-archive">アーカイブ</h3>
-                <p class="work-group-note">ライブURLのない過去作・実験作です。</p>
-              </div>
-              <p class="work-group-count"><span>5</span> works</p>
-            </header>
-              <div class="archive-grid">
-                <article class="archive-card reveal">
-                  <p class="work-num">001</p>
-                  <h4 class="work-title">Pachinko Passport</h4>
-                  <p class="work-desc">パチンコ・パチスロ攻略情報サイト。RSSフィード統合＆ダークテーマUIで構築。</p>
-                  <ul class="work-tags"><li>HTML/CSS</li><li>RSS</li><li>JS</li></ul>
-                </article>
-                <article class="archive-card reveal" style="--delay:0.06s">
-                  <p class="work-num">002</p>
-                  <h4 class="work-title">Balatro Joker DB</h4>
-                  <p class="work-desc">Balatroのジョーカーカードデータベース。スプライトシート切り出し＋フィルター実装。</p>
-                  <ul class="work-tags"><li>React</li><li>Sprite</li><li>日本語UI</li></ul>
-                </article>
-                <article class="archive-card reveal" style="--delay:0.12s">
-                  <p class="work-num">003</p>
-                  <h4 class="work-title">Laughing Man Logo</h4>
-                  <p class="work-desc">Ghost in the Shell SAC の笑い男ロゴをHTML/CSSで完全再現。回転テキスト＆アニメーション。</p>
-                  <ul class="work-tags"><li>HTML</li><li>CSS Animation</li></ul>
-                </article>
-                <article class="archive-card reveal" style="--delay:0.18s">
-                  <p class="work-num">004</p>
-                  <h4 class="work-title">Ice Monster Card Art</h4>
-                  <p class="work-desc">アイスモンスターキャラクターのアニメーションカードアート。HTML→GIF変換でTwitter向け出力。</p>
-                  <ul class="work-tags"><li>HTML/CSS</li><li>GIF</li><li>Creative</li></ul>
-                </article>
-                <article class="archive-card reveal" style="--delay:0.24s">
-                  <p class="work-num">005</p>
-                  <h4 class="work-title">投稿自動化ツール</h4>
-                  <p class="work-desc">Google Sheets + スクリプトを活用したツイートの予約投稿と作業の自動化。</p>
-                  <ul class="work-tags"><li>GAS</li><li>Sheets</li><li>X API</li></ul>
-                </article>
-              </div>
-          </section>
-
-        </div>
-      </div>
-    </section>
-
     <!-- GALLERY -->
     
 
@@ -485,10 +412,11 @@
 
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="フッター">
-      <a href="#works">Works</a>
+      <a href="#works">制作物</a>
       
       <a href="about.html">自己紹介</a>
     </nav>
+    <div class="sns"><a href="https://x.com/Genogeno_rex" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></div>
     <p>© 2026 GENO / ジーノ</p>
   </footer>
 
@@ -512,5 +440,6 @@
 
   <script src="works-data.js" defer></script>
   <script src="main.js" defer></script>
+  <script src="deck.js" defer></script>
 </body>
 </html>
