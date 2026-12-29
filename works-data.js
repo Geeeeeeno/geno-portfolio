@@ -12,6 +12,7 @@ window.GENO_WORKS = {
     "ohire":            { title: "Ohire",                    cat: "Webサービス", url: "https://ohire.pages.dev/",                updated: "2026-12-29" }, // Cloudflare Pages 本番 2026-12-29
     "homekotoba-gacha": { title: "褒め言葉ガチャ",           cat: "Webサービス", url: "https://homekotoba-gacha.pages.dev/",            updated: "2026-12-28" }, // Cloudflare Pages 本番 2026-12-28
     "topic-cards":      { title: "1on1の話題カード",         cat: "Webサービス", url: "https://topic-cards.geno-orica.workers.dev/",    updated: "2026-12-28" }, // Cloudflare Workers 本番 2026-12-28
+    "my-nine":          { title: "わたしの9選",              cat: "Webサービス", url: "https://my-9sen.pages.dev/",                     updated: "2026-12-29" }, // Cloudflare Pages 本番 2026-12-29
     "noise-city":       { title: "NOISE CITY",               cat: "ゲーム",      url: "https://noise-city.pages.dev/",                  updated: "2026-12-28" }, // Cloudflare Pages 本番 2026-12-28
   }
 };
