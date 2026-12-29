@@ -14,6 +14,7 @@
 - `index.html` — トップ（作品カード / 制作物 / 自己紹介）
 - `about.html` — 自己紹介ページ（作品と更新日、使っている道具と技術）
 - `works-data.js` — 作品の更新日と「NEW」表示の日数。日付はここだけ直せば両ページに反映
+- `links-data.js` — X や GitHub などのアイコンのリンク。url を入れたものだけ出る
 - `style.css` — もとのスタイル
 - `design.css` — デザインルール本体（余白・文字・色・動きの値）。見た目を変えるときはここを直す
 - `deck.js` — 最初の画面の作品カードと、制作物カードの傾き（バネの動き）
@@ -22,7 +23,7 @@
 - `sitemap.xml` / `robots.txt` — 検索エンジン向け（メインの Cloudflare Pages URL）
 - `assets/` — 画像・favicon・apple-touch-icon・OGP画像（`assets/og/`）。Works のサムネイルは `assets/img/*-desktop.webp` / `*-mobile.webp`
 
-Works の絞り込みは `?works=ygo|orica` で直接開けます（旧 `?works=real` は `ygo` に読み替え）。
+Works の絞り込みは `?works=orica|web|game` で直接開けます。
 
 ## ローカル確認
 
